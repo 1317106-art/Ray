@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卓柏睿 - Digital Realm</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1a0033, #000000),
+                        radial-gradient(ellipse at bottom, #330033, #000000);
+            animation: pulseBackground 8s ease-in-out infinite;
+        }
+
+        @keyframes pulseBackground {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(244, 63, 94, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 50%, rgba(139, 92, 246, 0.2) 0%, transparent 50%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #f43f5e;
+            border-radius: 50%;
+            animation: float-particle 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease, textGlow 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+            letter-spacing: -2px;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                filter: brightness(1) drop-shadow(0 0 20px rgba(255, 0, 128, 0.6));
+            }
+            50% {
+                filter: brightness(1.3) drop-shadow(0 0 40px rgba(255, 0, 128, 0.9));
+            }
+        }
+
+        .hero-left .subtitle {
+            font-size: 1.8rem;
+            color: #fff;
+            font-weight: 700;
+            font-style: italic;
+            animation: fadeInUp 1s ease 0.2s backwards;
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.8);
+            letter-spacing: 2px;
+        }
+
+        .hero-left .tagline {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-top: 1rem;
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-right {
+            display: flex;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .avatar {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0, #8b5cf6);
+            position: relative;
+            box-shadow: 0 0 80px rgba(255, 0, 128, 0.8),
+                        0 0 120px rgba(139, 92, 246, 0.6);
+            animation: float 6s ease-in-out infinite, rotate 20s linear infinite;
+        }
+
+        .avatar::before {
+            content: '⚡';
+            position: absolute;
+            inset: 6px;
+            border-radius: 50%;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-25px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 20px rgba(255, 0, 128, 0.8));
+            }
+            50% {
+                transform: scale(1.1);
+                filter: drop-shadow(0 0 40px rgba(255, 0, 128, 1));
+            }
+        }
+
+        .glass-card {
+            background: rgba(20, 0, 40, 0.4);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 3.5rem;
+            border: 2px solid rgba(244, 63, 94, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6),
+                        inset 0 0 60px rgba(244, 63, 94, 0.1);
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(244, 63, 94, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 80px rgba(244, 63, 94, 0.5),
+                        inset 0 0 80px rgba(244, 63, 94, 0.2);
+            border-color: rgba(244, 63, 94, 0.6);
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ff0080, #ff8c00, #40e0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 40px rgba(255, 0, 128, 0.6);
+        }
+
+        .about-content h3 {
+            font-size: 1.8rem;
+            color: #f43f5e;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.8);
+        }
+
+        .about-item {
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid #f43f5e;
+            position: relative;
+        }
+
+        .about-item::before {
+            content: '⚡';
+            position: absolute;
+            left: -1rem;
+            top: 0;
+            color: #f43f5e;
+            font-size: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .about-item h4 {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 0.8rem;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .about-item p {
+            color: #cbd5e1;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            background: rgba(20, 0, 40, 0.5);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 2.5rem;
+            border: 2px solid rgba(244, 63, 94, 0.3);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.3), transparent);
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .project-card:hover::before {
+            width: 500px;
+            height: 500px;
+        }
+
+        .project-card:hover {
+            transform: scale(1.08) translateY(-10px);
+            box-shadow: 0 30px 80px rgba(244, 63, 94, 0.6);
+            border-color: rgba(244, 63, 94, 0.8);
+            background: rgba(40, 0, 80, 0.6);
+        }
+
+        .project-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff0080, #ff8c00);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 30px rgba(255, 0, 128, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card h3 {
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .hero-left h1 {
+                font-size: 3.5rem;
+            }
+
+            .hero-left .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .avatar {
+                width: 220px;
+                height: 220px;
+            }
+
+            .avatar::before {
+                font-size: 5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .glass-card {
+                padding: 2rem;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2.5rem;
+            color: #f43f5e;
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="particles" id="particles"></div>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1>卓柏睿</h1>
+                    <p class="subtitle">Never Give Up.</p>
+                    <p class="tagline">// 在電路的世界裡，我是創造者</p>
+                </div>
+                <div class="hero-right">
+                    <div class="avatar"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">[ Origin Story ]</h2>
+            <div class="glass-card">
+                <div class="about-content">
+                    <h3>// 覺醒之路</h3>
+                    
+                    <div class="about-item">
+                        <h4>第一章：天賦覺醒 - 客庄國小</h4>
+                        <p>在這裡，我發現了超越極限的力量。跳高比賽全國第三名，不僅是一個獎牌，更是「永不放棄」信念的初次覺醒。每一次起跳，都是對重力的挑戰，對自我的超越。</p>
+                    </div>
+
+                    <div class="about-item">
+                        <h4>第二章：榮耀之證 - 苑裡國中</h4>
+                        <p>模範生的頭銜，是對我品格與實力的認可。在這個階段，我學會了真正的力量不僅來自於個人，更在於如何以身作則，成為他人的光芒。</p>
+                    </div>
+
+                    <div class="about-item">
+                        <h4>第三章：技術進化 - 大甲高工</h4>
+                        <p>現在，我正在掌握操控電流與訊號的終極奧義。每一個電路設計都是一場戰鬥，每一次實作都是對技術極限的探索。在這個數位與類比交織的戰場上，我將成為最強的工程師！</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">[ Ultimate Works ]</h2>
+            <div class="portfolio-grid">
+                <div class="project-card">
+                    <div class="project-icon">⚡</div>
+                    <h3>雷霆放大術式<br>CC/CB Amplifier</h3>
+                    <p>掌握電晶體的核心力量，將微弱訊號化為強大能量。這不僅是放大電路，更是將電子世界的能量完全釋放的禁忌技術。透過精密的偏壓控制與增益調整，創造出完美的訊號放大結界！</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">🔮</div>
+                    <h3>數位顯現魔陣<br>7-Segment Matrix</h3>
+                    <p>運用數位邏輯的神秘力量，將抽象的二進制轉化為可視的光芒。七段顯示器不只是數字的呈現，更是將虛擬與現實連結的魔法陣，讓數據在光芒中顯現真實！</p>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-icon">⚔️</div>
+                    <h3>電壓裁決系統<br>Voltage Comparator</h3>
+                    <p>以運算放大器為核心，構築絕對的電壓判定結界。這是一個能夠瞬間判斷電壓高低、決定訊號命運的終極系統。在毫秒之間做出裁決，這就是電路世界的絕對正義！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
